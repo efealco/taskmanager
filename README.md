@@ -1,6 +1,6 @@
 # TaskManager — Full-Stack Django + React Application
 
-A production-grade task management platform demonstrating mid/senior-level Python and Django engineering.
+A production-grade task management platform demonstrating Python and Django engineering.
 
 ## Tech Stack
 
@@ -54,7 +54,7 @@ taskmanager/
 
 ```bash
 # 1. Clone the repo
-git clone <your-gitlab-url>
+git clone https://github.com/efealco/taskmanager.git
 cd taskmanager
 
 # 2. Start all services
