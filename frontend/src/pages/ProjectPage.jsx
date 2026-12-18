@@ -8,7 +8,6 @@ import {
   useUpdateTask,
   useDeleteTask,
 } from "../hooks/useTasks";
-import { useAuth } from "../hooks/useAuth";
 
 const STATUSES = ["todo", "in_progress", "in_review", "done"];
 const STATUS_LABELS = {
@@ -27,7 +26,6 @@ const PRIORITY_COLORS = {
 
 export default function ProjectPage() {
   const { id } = useParams();
-  const { user } = useAuth();
   const { data: project } = useProject(id);
   const { data: stats } = useProjectStats(id);
   const { data: tasks, isLoading } = useTasks({ project: id });

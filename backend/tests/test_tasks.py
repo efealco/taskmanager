@@ -139,16 +139,20 @@ class TestCeleryTasks:
         from unittest.mock import patch
         from apps.tasks.tasks import send_due_date_reminders
 
-        assignee = UserFactory()
-        project = ProjectFactory(owner=assignee)
-        TaskFactory(
-            project=project,
-            assignee=assignee,
-            created_by=assignee,
-            due_date=date.today() + timedelta(days=1),
-            status=Task.Status.IN_PROGRESS,
-        )
+        # Creating an assigned task enqueues an assignment email via Celery;
+        # stub the broker call so the test does not need a running Redis.
+        # send_mail is patched where tasks.py looks it up, not at its origin.
+        with patch("apps.tasks.tasks.send_task_assignment_email.delay"):
+            assignee = UserFactory()
+            project = ProjectFactory(owner=assignee)
+            TaskFactory(
+                project=project,
+                assignee=assignee,
+                created_by=assignee,
+                due_date=date.today() + timedelta(days=1),
+                status=Task.Status.IN_PROGRESS,
+            )
 
-        with patch("django.core.mail.send_mail") as mock_mail:
+        with patch("apps.tasks.tasks.send_mail") as mock_mail:
             send_due_date_reminders()
             assert mock_mail.called
