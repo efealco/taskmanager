@@ -23,4 +23,11 @@ export default [
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]", argsIgnorePattern: "^_" }],
     },
   },
+  {
+    // Build and config files run in Node, not the browser.
+    files: ["vite.config.js", "eslint.config.js"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ];
