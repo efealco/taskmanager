@@ -5,18 +5,15 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // Only a stored token needs a round-trip to /me; without one we are done loading immediately.
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("access_token")));
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (token) {
-      authApi.me()
-        .then(({ data }) => setUser(data))
-        .catch(() => localStorage.clear())
-        .finally(() => setLoading(false));
-    } else {
-      setLoading(false);
-    }
+    if (!localStorage.getItem("access_token")) return;
+    authApi.me()
+      .then(({ data }) => setUser(data))
+      .catch(() => localStorage.clear())
+      .finally(() => setLoading(false));
   }, []);
 
   const login = async (email, password) => {
