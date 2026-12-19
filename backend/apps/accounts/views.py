@@ -1,5 +1,6 @@
-from rest_framework import generics, permissions
 from django.contrib.auth import get_user_model
+from rest_framework import generics, permissions
+
 from .serializers import RegisterSerializer, UserSerializer
 
 User = get_user_model()

@@ -1,10 +1,12 @@
+from unittest.mock import patch
+
 import pytest
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
-from unittest.mock import patch
-from tests.factories import UserFactory, ProjectFactory, TaskFactory, CommentFactory
+
 from apps.tasks.models import Task
+from tests.factories import CommentFactory, ProjectFactory, TaskFactory, UserFactory
 
 
 @pytest.fixture
@@ -137,6 +139,7 @@ class TestCeleryTasks:
     def test_send_due_date_reminders_fires_for_tasks_due_tomorrow(self):
         from datetime import date, timedelta
         from unittest.mock import patch
+
         from apps.tasks.tasks import send_due_date_reminders
 
         # Creating an assigned task enqueues an assignment email via Celery;

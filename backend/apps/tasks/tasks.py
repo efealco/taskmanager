@@ -1,6 +1,6 @@
 from celery import shared_task
-from django.core.mail import send_mail
 from django.conf import settings
+from django.core.mail import send_mail
 
 
 @shared_task(bind=True, max_retries=3)
@@ -11,6 +11,7 @@ def send_task_assignment_email(self, task_id: int, assignee_email: str, assignee
     """
     try:
         from apps.tasks.models import Task
+
         task = Task.objects.select_related("project", "created_by").get(pk=task_id)
 
         subject = f"[TaskManager] You've been assigned: {task.title}"
@@ -33,7 +34,7 @@ def send_task_assignment_email(self, task_id: int, assignee_email: str, assignee
             fail_silently=False,
         )
     except Exception as exc:
-        raise self.retry(exc=exc, countdown=60)
+        raise self.retry(exc=exc, countdown=60) from exc
 
 
 @shared_task
@@ -43,6 +44,7 @@ def send_due_date_reminders():
     Wire this up in Celery Beat for production.
     """
     from datetime import date, timedelta
+
     from apps.tasks.models import Task
 
     tomorrow = date.today() + timedelta(days=1)
