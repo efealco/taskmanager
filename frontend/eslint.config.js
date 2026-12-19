@@ -1,33 +1,38 @@
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
 
-export default [
-  { ignores: ["dist", "node_modules"] },
+export default tseslint.config(
+  { ignores: ["dist", "node_modules", "coverage"] },
   {
-    files: ["**/*.{js,jsx}"],
+    extends: [js.configs.recommended, ...tseslint.configs.strictTypeChecked],
+    files: ["**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: "latest",
-      sourceType: "module",
       globals: globals.browser,
       parserOptions: {
-        ecmaFeatures: { jsx: true },
+        project: ["./tsconfig.app.json", "./tsconfig.node.json"],
+        tsconfigRootDir: import.meta.dirname,
       },
     },
     plugins: {
       "react-hooks": reactHooks,
     },
     rules: {
-      ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]", argsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
     },
   },
   {
-    // Build and config files run in Node, not the browser.
-    files: ["vite.config.js", "eslint.config.js"],
-    languageOptions: {
-      globals: globals.node,
+    files: ["vite.config.ts", "eslint.config.js"],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["src/**/*.test.{ts,tsx}", "src/test/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
-];
+);

@@ -1,0 +1,29 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools %}
+  {{ block.super }}
+  {% if ai_stats %}
+  <table id="ai-stats" style="margin: 0 0 1rem;">
+    <caption style="text-align:left;font-weight:bold;">Claude usage (all time)</caption>
+    <thead>
+      <tr><th>Feature</th><th>Calls</th><th>Errors</th><th>Input tokens</th><th>Output tokens</th></tr>
+    </thead>
+    <tbody>
+      {% for row in ai_stats.by_feature %}
+      <tr>
+        <td>{{ row.feature }}</td><td>{{ row.calls }}</td><td>{{ row.errors }}</td>
+        <td>{{ row.input_tokens|default:0 }}</td><td>{{ row.output_tokens|default:0 }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No AI calls recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>Total</th><th>{{ ai_stats.totals.calls }}</th><th></th>
+        <th>{{ ai_stats.totals.input_tokens|default:0 }}</th><th>{{ ai_stats.totals.output_tokens|default:0 }}</th>
+      </tr>
+    </tfoot>
+  </table>
+  {% endif %}
+{% endblock %}

@@ -346,3 +346,44 @@ label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; c
   .kanban-board { grid-template-columns: 1fr; }
   .card-grid { grid-template-columns: 1fr; }
 }
+
+/* ── AI features ─────────────────────────────────────────────────────────── */
+.button-row { display: flex; gap: 8px; align-items: center; }
+.hint { color: var(--text-muted); font-size: 13px; margin: 4px 0 12px; }
+.success-msg { color: #047857; font-size: 14px; margin-bottom: 12px; }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.ai-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px;
+}
+.ai-panel .section-header { margin-bottom: 8px; }
+.summary-text { white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+
+.suggestion-list { list-style: none; display: grid; gap: 8px; }
+.suggestion {
+  display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px;
+}
+.suggestion-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.modal {
+  background: var(--surface); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: min(640px, 100%); max-height: 90vh; overflow: auto;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.modal-header h3 { font-size: 16px; }
+.modal-body { padding: 16px 20px; display: grid; gap: 8px; }
+.modal-body textarea { width: 100%; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.draft-list { list-style: none; display: grid; gap: 10px; }
+.draft { display: flex; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.draft-off { opacity: 0.5; }
+.draft-body { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.draft-title { font-weight: 600; width: 100%; }
+.draft-meta { display: flex; gap: 12px; align-items: center; color: var(--text-muted); font-size: 13px; flex-wrap: wrap; }
+.draft-desc { color: var(--text-muted); font-size: 13px; }

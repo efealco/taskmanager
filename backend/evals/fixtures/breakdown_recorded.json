@@ -1,0 +1,403 @@
+{
+  "_note": "Hand-authored representative outputs used for offline grading. Replace with real outputs via: python evals/run_eval.py --live --record",
+  "cases": {
+    "launch-landing-page": {
+      "tasks": [
+        {
+          "title": "Write landing page copy",
+          "description": "Headline, value proposition and call to action for the analytics product launch.",
+          "priority": "high",
+          "estimate_hours": 6,
+          "depends_on": []
+        },
+        {
+          "title": "Design hero section and layout",
+          "description": "Responsive layout matching the brand system; done when reviewed on mobile and desktop.",
+          "priority": "medium",
+          "estimate_hours": 8,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Set up analytics tracking for the launch page",
+          "description": "Track visits and sign-up clicks; verify events in the analytics dashboard.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": [
+            1
+          ]
+        },
+        {
+          "title": "Launch checklist and go-live",
+          "description": "Publish the page, announce the launch and monitor errors for 48 hours.",
+          "priority": "high",
+          "estimate_hours": 4,
+          "depends_on": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "fix-login-bug": {
+      "tasks": [
+        {
+          "title": "Reproduce token refresh failure",
+          "description": "Write a failing test that reproduces the logout after five minutes.",
+          "priority": "high",
+          "estimate_hours": 3,
+          "depends_on": []
+        },
+        {
+          "title": "Fix refresh token handling",
+          "description": "Correct the interceptor so the access token is refreshed before expiry.",
+          "priority": "critical",
+          "estimate_hours": 5,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Add regression test for token refresh",
+          "description": "Cover the refresh path in the login flow so the bug cannot return.",
+          "priority": "medium",
+          "estimate_hours": 2,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    "migrate-postgres": {
+      "tasks": [
+        {
+          "title": "Inventory SQLite-specific queries",
+          "description": "List queries and fields that behave differently on PostgreSQL.",
+          "priority": "medium",
+          "estimate_hours": 4,
+          "depends_on": []
+        },
+        {
+          "title": "Provision PostgreSQL staging database",
+          "description": "Create the staging instance with backups enabled and credentials stored in the secret manager.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": []
+        },
+        {
+          "title": "Rehearse data migration on staging",
+          "description": "Run the migration and compare row counts and checksums.",
+          "priority": "high",
+          "estimate_hours": 10,
+          "depends_on": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Take pre-migration backup",
+          "description": "Full backup of production with a verified restore test.",
+          "priority": "critical",
+          "estimate_hours": 3,
+          "depends_on": [
+            2
+          ]
+        },
+        {
+          "title": "Cut over production with rollback plan",
+          "description": "Switch DATABASE_URL during a low-traffic window with a tested rollback.",
+          "priority": "critical",
+          "estimate_hours": 6,
+          "depends_on": [
+            3
+          ]
+        }
+      ]
+    },
+    "onboarding-emails": {
+      "tasks": [
+        {
+          "title": "Draft welcome email",
+          "description": "Short welcome message with a single next step.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": []
+        },
+        {
+          "title": "Write setup tips email",
+          "description": "Send on day two with three tips to set up the first project.",
+          "priority": "low",
+          "estimate_hours": 3,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Implement trial-ending reminder",
+          "description": "Send three days before the trial ends, with a link to the billing page.",
+          "priority": "high",
+          "estimate_hours": 6,
+          "depends_on": [
+            0
+          ]
+        }
+      ]
+    },
+    "add-csv-export": {
+      "tasks": [
+        {
+          "title": "Define export columns",
+          "description": "Agree on the CSV columns and date format with support.",
+          "priority": "low",
+          "estimate_hours": 1,
+          "depends_on": []
+        },
+        {
+          "title": "Implement export endpoint honouring filters",
+          "description": "Reuse the task list filter logic so the export matches the screen.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Add export button and download to the project page",
+          "description": "Button triggers the download and shows errors inline.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": [
+            1
+          ]
+        },
+        {
+          "title": "Test CSV escaping and filters",
+          "description": "Cover commas, quotes and newlines in titles plus status and priority filters.",
+          "priority": "medium",
+          "estimate_hours": 2,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    "security-audit": {
+      "tasks": [
+        {
+          "title": "Run dependency audit and fix high severity issues",
+          "description": "Use pip-audit and npm audit; upgrade or document each finding.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": []
+        },
+        {
+          "title": "Add login rate limiting",
+          "description": "Throttle token requests per IP and per account.",
+          "priority": "critical",
+          "estimate_hours": 4,
+          "depends_on": []
+        },
+        {
+          "title": "Review JWT lifetimes and rotation",
+          "description": "Review auth token lifetimes, rotation and revocation behaviour.",
+          "priority": "high",
+          "estimate_hours": 3,
+          "depends_on": []
+        },
+        {
+          "title": "Write security review summary",
+          "description": "Document findings, fixes and open risks for the reviewers.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "mobile-responsive": {
+      "tasks": [
+        {
+          "title": "Audit board layout on small screens",
+          "description": "List overflow and touch target issues on phones.",
+          "priority": "medium",
+          "estimate_hours": 2,
+          "depends_on": []
+        },
+        {
+          "title": "Make task columns stack on narrow viewports",
+          "description": "Responsive layout: columns become a vertical list below the tablet breakpoint.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Enlarge touch targets for drag and buttons",
+          "description": "Minimum 44px targets on mobile.",
+          "priority": "medium",
+          "estimate_hours": 2,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    "observability": {
+      "tasks": [
+        {
+          "title": "Configure structured JSON logging",
+          "description": "Log requests and errors with request ids.",
+          "priority": "high",
+          "estimate_hours": 4,
+          "depends_on": []
+        },
+        {
+          "title": "Add health-check endpoint",
+          "description": "Return database and Redis status at /api/health/.",
+          "priority": "high",
+          "estimate_hours": 3,
+          "depends_on": []
+        },
+        {
+          "title": "Integrate error tracking",
+          "description": "Capture unhandled exceptions with environment tags.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": [
+            0
+          ]
+        }
+      ]
+    },
+    "dark-mode": {
+      "tasks": [
+        {
+          "title": "Define dark colour tokens",
+          "description": "Add CSS variables for dark surfaces and text.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": []
+        },
+        {
+          "title": "Build toggle and persist preference",
+          "description": "Toggle in the header; store the choice in local storage.",
+          "priority": "medium",
+          "estimate_hours": 3,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Respect prefers-color-scheme",
+          "description": "Default to the operating system setting when no choice is stored.",
+          "priority": "low",
+          "estimate_hours": 2,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    "recurring-tasks": {
+      "tasks": [
+        {
+          "title": "Model recurrence rules",
+          "description": "Store interval and next due date on tasks.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": []
+        },
+        {
+          "title": "Reopen task when completed",
+          "description": "Create the next occurrence automatically when a recurring task moves to done.",
+          "priority": "critical",
+          "estimate_hours": 6,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Add recurrence picker to task form",
+          "description": "Daily, weekly and monthly options with an end date.",
+          "priority": "medium",
+          "estimate_hours": 4,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Test recurrence edge cases",
+          "description": "Cover month ends, time zones and skipped occurrences.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    "api-docs": {
+      "tasks": [
+        {
+          "title": "Enable OpenAPI schema generation",
+          "description": "Generate the schema from the DRF views.",
+          "priority": "medium",
+          "estimate_hours": 2,
+          "depends_on": []
+        },
+        {
+          "title": "Document request and response examples",
+          "description": "Add examples for auth, projects and tasks endpoints.",
+          "priority": "medium",
+          "estimate_hours": 5,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Publish interactive docs page",
+          "description": "Serve the documentation at /api/docs/ with a link from the README.",
+          "priority": "low",
+          "estimate_hours": 1,
+          "depends_on": [
+            0
+          ]
+        }
+      ]
+    },
+    "ci-speedup": {
+      "tasks": [
+        {
+          "title": "Cache Python and npm dependencies in CI",
+          "description": "Restore caches keyed on lock files.",
+          "priority": "high",
+          "estimate_hours": 2,
+          "depends_on": []
+        },
+        {
+          "title": "Split the test suite into parallel jobs",
+          "description": "Shard pytest across matrix jobs with coverage merged.",
+          "priority": "high",
+          "estimate_hours": 5,
+          "depends_on": [
+            0
+          ]
+        },
+        {
+          "title": "Measure and verify pipeline time",
+          "description": "Compare run times before and after and record the result.",
+          "priority": "low",
+          "estimate_hours": 1,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

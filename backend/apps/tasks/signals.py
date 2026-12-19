@@ -1,5 +1,6 @@
-from django.db.models.signals import pre_save, post_save
+from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
+
 from .models import Task
 
 
@@ -11,9 +12,7 @@ def track_assignee_change(sender, instance, **kwargs):
     """
     if instance.pk:
         try:
-            instance._previous_assignee_id = Task.objects.values_list(
-                "assignee_id", flat=True
-            ).get(pk=instance.pk)
+            instance._previous_assignee_id = Task.objects.values_list("assignee_id", flat=True).get(pk=instance.pk)
         except Task.DoesNotExist:
             instance._previous_assignee_id = None
     else:

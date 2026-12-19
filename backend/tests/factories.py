@@ -1,7 +1,8 @@
 import factory
-from factory.django import DjangoModelFactory
 from django.contrib.auth import get_user_model
-from apps.tasks.models import Project, Task, Comment
+from factory.django import DjangoModelFactory
+
+from apps.tasks.models import Comment, Project, Task
 
 User = get_user_model()
 
@@ -12,7 +13,16 @@ class UserFactory(DjangoModelFactory):
 
     email = factory.Sequence(lambda n: f"user{n}@example.com")
     username = factory.Sequence(lambda n: f"user{n}")
-    password = factory.PostGenerationMethodCall("set_password", "password123")
+
+    @classmethod
+    def _after_postgeneration(cls, instance, create, results=None):
+        """The password hook saves explicitly, so skip factory_boy's deprecated implicit save."""
+
+    @factory.post_generation
+    def password(obj, create, extracted, **kwargs):  # noqa: N805 (factory_boy hook signature)
+        obj.set_password(extracted or "password123")
+        if create:
+            obj.save(update_fields=["password"])
 
 
 class ProjectFactory(DjangoModelFactory):
