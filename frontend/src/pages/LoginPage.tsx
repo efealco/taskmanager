@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useState, type SyntheticEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { apiErrorMessage } from "../api/client";
 import { useAuth } from "../hooks/useAuth";
 
 export default function LoginPage() {
@@ -9,15 +10,15 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
     try {
       await login(form.email, form.password);
-      navigate("/");
+      void navigate("/");
     } catch (err) {
-      setError(err.response?.data?.detail || "Invalid credentials.");
+      setError(apiErrorMessage(err, "Invalid credentials."));
     } finally {
       setLoading(false);
     }
@@ -29,19 +30,23 @@ export default function LoginPage() {
         <h1>TaskManager</h1>
         <p className="subtitle">Sign in to your account</p>
         {error && <p className="error-msg">{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <label>Email</label>
+        <form onSubmit={(e) => void handleSubmit(e)}>
+          <label htmlFor="login-email">Email</label>
           <input
+            id="login-email"
             type="email"
+            autoComplete="email"
             value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            onChange={(e) => { setForm({ ...form, email: e.target.value }); }}
             required
           />
-          <label>Password</label>
+          <label htmlFor="login-password">Password</label>
           <input
+            id="login-password"
             type="password"
+            autoComplete="current-password"
             value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            onChange={(e) => { setForm({ ...form, password: e.target.value }); }}
             required
           />
           <button type="submit" disabled={loading}>

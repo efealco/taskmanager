@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, type SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
-import { useProjects, useCreateProject, useDeleteProject } from "../hooks/useTasks";
 import { useAuth } from "../hooks/useAuth";
+import { useCreateProject, useDeleteProject, useProjects } from "../hooks/useTasks";
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
@@ -11,7 +11,7 @@ export default function DashboardPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ name: "", description: "" });
 
-  const handleCreate = async (e) => {
+  const handleCreate = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     await createProject.mutateAsync(form);
     setForm({ name: "", description: "" });
@@ -31,23 +31,25 @@ export default function DashboardPage() {
       <main className="content">
         <div className="section-header">
           <h2>Projects</h2>
-          <button className="btn-primary" onClick={() => setShowForm(!showForm)}>
+          <button className="btn-primary" onClick={() => { setShowForm(!showForm); }}>
             {showForm ? "Cancel" : "+ New Project"}
           </button>
         </div>
 
         {showForm && (
-          <form className="inline-form" onSubmit={handleCreate}>
+          <form className="inline-form" onSubmit={(e) => void handleCreate(e)}>
             <input
               placeholder="Project name"
+              aria-label="Project name"
               value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              onChange={(e) => { setForm({ ...form, name: e.target.value }); }}
               required
             />
             <input
               placeholder="Description (optional)"
+              aria-label="Project description"
               value={form.description}
-              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              onChange={(e) => { setForm({ ...form, description: e.target.value }); }}
             />
             <button type="submit" className="btn-primary" disabled={createProject.isPending}>
               {createProject.isPending ? "Creating…" : "Create"}
@@ -69,19 +71,14 @@ export default function DashboardPage() {
                   <Link to={`/projects/${project.id}`} className="project-name">
                     {project.name}
                   </Link>
-                  <button
-                    className="btn-danger-sm"
-                    onClick={() => deleteProject.mutate(project.id)}
-                  >
+                  <button className="btn-danger-sm" onClick={() => { deleteProject.mutate(project.id); }}>
                     Delete
                   </button>
                 </div>
-                {project.description && (
-                  <p className="project-desc">{project.description}</p>
-                )}
+                {project.description && <p className="project-desc">{project.description}</p>}
                 <div className="project-meta">
-                  <span>{project.task_count} task{project.task_count !== 1 ? "s" : ""}</span>
-                  <span>{project.members?.length} member{project.members?.length !== 1 ? "s" : ""}</span>
+                  <span>{project.task_count} task{project.task_count === 1 ? "" : "s"}</span>
+                  <span>{project.members.length} member{project.members.length === 1 ? "" : "s"}</span>
                 </div>
               </div>
             ))}
